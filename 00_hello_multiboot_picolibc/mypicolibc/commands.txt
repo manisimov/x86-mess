@@ -1,0 +1,17 @@
+meson setup  -Dtests=false \
+             -Denable-malloc=false \
+             -Dmultilib=false \
+             -Dmultilib-list=32 \
+             -Dprefix=${PWD}/install \
+             -Dspecsdir=none \
+             -Dsemihost=false \
+             -Dpicocrt=false \
+             -Dio-c99-formats=false \
+             -Dformat-default=m \
+             --cross-file my-x86.txt \
+             builddir \
+             ../../picolibc
+
+meson compile -C builddir
+
+meson install -C builddir

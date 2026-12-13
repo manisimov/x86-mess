@@ -1,0 +1,9 @@
+qemu-system-x86_64 -m 128M -kernel hello.elf -no-reboot -serial mon:stdio -display none
+
+# localhost:1234
+qemu-system-x86_64 -m 128M -kernel hello.elf -no-reboot -serial mon:stdio -display none -s -S
+
+target remote localhost:1234
+set architecture i386:x86-64
+
+ctrl-A x
